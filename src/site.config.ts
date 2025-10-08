@@ -7,7 +7,7 @@ export const site = {
     "Farm-fresh produce in Nairobi. Currently promoting seasonal Potatoes 🥔. Order Potatoes & Oranges on WhatsApp for same-day delivery.",
   address: "Nairobi, Kenya",
   contact: {
-    phone: "+254 748 699 460",
+    phone: "+254 722 881421",
     email: "hello@tech24.co.ke",
     whatsapp: "254748699460",
   },
