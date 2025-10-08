@@ -1,4 +1,4 @@
-﻿// /app/page.tsx
+﻿﻿// /app/page.tsx
 "use client";
 
 import Image from "next/image";
@@ -21,75 +21,45 @@ const MAP_EMBED_SRC = `https://www.google.com/maps?q=${encodeURIComponent(ADDRES
 const waLink = (msg?: string) =>
   `https://wa.me/${WA}${msg ? `?text=${encodeURIComponent(msg)}` : ""}`;
 
+/* ---------- Messages ---------- */
 const MSG = {
-  topbar: `Hi ${BRAND}, I'd like to book a session.`,
-  hero: `Hi ${BRAND}, I'd like to book a spa session. When is your next available slot?`,
-  bookTreatment: (t: string) => `Hi ${BRAND}, I'd like to book: ${t}.`,
-  askPrice: (t: string) => `Hi ${BRAND}, what's the price for ${t}?`,
-  bookPackage: (p: string) => `Hi ${BRAND}, I'm interested in the "${p}" package.`,
+  topbar: `Hi ${BRAND}, I'd like to order Potatoes.`,
+  hero: `Hi ${BRAND}, I'm interested in your seasonal Potatoes. What's today's price and delivery options?`,
+  orderItem: (t: string) => `Hi ${BRAND}, I'd like to order ${t}. Please share price per kg and delivery time.`,
+  askPrice: (t: string) => `Hi ${BRAND}, what's the price per kg for ${t}?`,
   contact: `Hi ${BRAND}, please assist.`,
   quick: `Hi ${BRAND}!`,
 };
 
 /* ---------- Inline icons ---------- */
-function LeafIcon(props: React.SVGProps<SVGSVGElement>) {
+function PotatoIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" {...props}>
-      <path d="M20 4s-6 0-10 4-4 10-4 10 6 0 10-4 4-10 4-10z" strokeWidth="1.6" />
-      <path d="M4 20c4-4 8-8 12-12" strokeWidth="1.6" />
+      <path d="M7 6c3-2 7-2 9 1s2 7-1 9-7 2-9-1-2-7 1-9z" strokeWidth="1.6" />
+      <circle cx="9" cy="9" r="0.8" />
+      <circle cx="12.5" cy="7.8" r="0.8" />
+      <circle cx="14" cy="11" r="0.8" />
     </svg>
   );
 }
-function SparkleIcon(props: React.SVGProps<SVGSVGElement>) {
+function OrangeIcon(props: React.SVGProps<SVGSVGElement>) {
   return (
     <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" {...props}>
-      <path d="M12 2l1.8 4.6L18 8l-4.2 1.4L12 14l-1.8-4.6L6 8l4.2-1.4L12 2z" strokeWidth="1.3" />
-      <path d="M19 11l.9 2.3L22 14l-2.1.7L19 17l-.9-2.3L16 14l2.1-.7L19 11z" strokeWidth="1.3" />
+      <circle cx="12" cy="12" r="7" strokeWidth="1.6" />
+      <path d="M8 12h8M12 8v8" strokeWidth="1.2" />
+      <path d="M10 5c1.5 0 3-1 3.8-2" strokeWidth="1.2" />
+      <path d="M13 4c1 .2 1.8.8 2.3 1.6" strokeWidth="1.2" />
     </svg>
-  );
-}
-function HeartHandsIcon(props: React.SVGProps<SVGSVGElement>) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" {...props}>
-      <path d="M8 12s-2-2-4-1 0 6 4 8 4 1 4 1" strokeWidth="1.6" />
-      <path d="M16 12s2-2 4-1 0 6-4 8-4 1-4 1" strokeWidth="1.6" />
-      <path d="M8.5 8.5a3 3 0 014.2 0l.3.3.3-.3a3 3 0 014.2 4.2L13 17l-4.5-4.3a3 3 0 010-4.2z" strokeWidth="1.6" />
-    </svg>
-  );
-}
-
-function Avatar({
-  src,
-  alt,
-  fallback,
-}: {
-  src?: string;
-  alt: string;
-  fallback: string;
-}) {
-  const [err, setErr] = useState(false);
-  return (
-    <div className="h-14 w-14 rounded-full overflow-hidden bg-gray-100 border border-gray-200 grid place-items-center">
-      {!err && src ? (
-        <Image
-          src={src}
-          alt={alt}
-          width={56}
-          height={56}
-          className="h-full w-full object-cover"
-          onError={() => setErr(true)}
-        />
-      ) : (
-        <span className="text-gray-600 text-sm font-semibold">{fallback}</span>
-      )}
-    </div>
   );
 }
 
 export default function Page() {
-  // simple autoplay (can extend later)
+  // HERO
   const slides = useMemo(
-    () => [{ src: "/templates/spa-hero.jpg", alt: "Relaxing spa ambience" }],
+    () => [{ src: "/templates/agro-hero.jpg", alt: "Fresh potatoes and oranges from the farm" },
+      { src: "/templates/hero2.jpg", alt: "Fresh potatoes" },
+      { src: "/templates/hero3.jpg", alt: "Fresh potatoes" }
+    ],
     []
   );
   const [idx, setIdx] = useState(0);
@@ -112,22 +82,10 @@ export default function Page() {
     return () => obs.disconnect();
   }, []);
 
-  // ====== REAL GALLERY ARRAY ======
-  const galleryImages = [
-    { src: "/gallery/image1.jpg", alt: "Massage therapy with candlelight" },
-    { src: "/gallery/image2.jpg", alt: "Hydrating facial treatment" },
-    { src: "/gallery/image3.jpg", alt: "Cozy spa interior with warm tones" },
-    { src: "/gallery/image4.jpg", alt: "Pedicure corner in natural palette" },
-    { src: "/gallery/image5.jpg", alt: "Hot stone massage setup" },
-    { src: "/gallery/image6.jpg", alt: "Couples relaxation session" },
-    { src: "/gallery/image7.jpg", alt: "Reception and lounge design" },
-    { src: "/gallery/image8.jpg", alt: "Aromatherapy essentials" },
-  ];
-
   return (
     <main className="min-h-screen bg-white text-gray-900 pb-28">
       {/* ===== TOP BAR ===== */}
-      <div className="w-full bg-[#7A5C6A] text-white text-sm">
+      <div className="w-full bg-[#2E7D32] text-white text-sm">
         <div className="max-w-6xl mx-auto px-4 py-2 flex flex-col md:flex-row gap-2 md:gap-6 items-center justify-between">
           <div className="flex flex-wrap items-center gap-4 opacity-95">
             <span>
@@ -157,16 +115,16 @@ export default function Page() {
             <Link
               href={waLink(MSG.topbar)}
               target="_blank"
-              className="rounded-full bg-white text-[#7A5C6A] px-4 py-1.5 font-semibold hover:bg-gray-100 transition"
+              className="rounded-full bg-white text-[#2E7D32] px-4 py-1.5 font-semibold hover:bg-gray-100 transition"
             >
-              Book on WhatsApp
+              Order on WhatsApp
             </Link>
             <a
               target="_blank"
               href={`https://maps.google.com/?q=${encodeURIComponent(ADDRESS)}`}
               className="rounded-full border border-white/40 px-4 py-1.5 hover:bg-white/10"
             >
-              Get Directions
+              View Location
             </a>
           </div>
         </div>
@@ -178,7 +136,7 @@ export default function Page() {
           <Link href="/" className="flex items-center gap-3 group">
             {!logoError && (
               <Image
-                src="/spa-logo.svg"
+                src="/agro-logo.svg"
                 alt={site.brand}
                 width={160}
                 height={40}
@@ -190,13 +148,13 @@ export default function Page() {
             <span className="sr-only">{BRAND}</span>
           </Link>
           <nav className="hidden md:flex items-center gap-6 text-sm">
-            <a href="#services" className="hover:text-[#7A5C6A]">Services</a>
-            <a href="#treatments" className="hover:text-[#7A5C6A]">Treatments</a>
-            <a href="#packages" className="hover:text-[#7A5C6A]">Packages</a>
-            <a href="#gallery" className="hover:text-[#7A5C6A]">Gallery</a>
-            <a href="#testimonials" className="hover:text-[#7A5C6A]">Testimonials</a>
-            <a href="#faq" className="hover:text-[#7A5C6A]">FAQ</a>
-            <a href="#contact" className="hover:text-[#7A5C6A]">Contact</a>
+            <a href="#products" className="hover:text-[#2E7D32]">Products</a>
+            <a href="#pricing" className="hover:text-[#2E7D32]">Pricing</a>
+            <a href="#delivery" className="hover:text-[#2E7D32]">Delivery</a>
+            <a href="#gallery" className="hover:text-[#2E7D32]">Gallery</a>
+            <a href="#testimonials" className="hover:text-[#2E7D32]">Testimonials</a>
+            <a href="#faq" className="hover:text-[#2E7D32]">FAQ</a>
+            <a href="#contact" className="hover:text-[#2E7D32]">Contact</a>
           </nav>
         </div>
       </header>
@@ -213,18 +171,15 @@ export default function Page() {
           quality={85}
           className="object-cover object-center"
         />
+        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(0,0,0,0.25)_0%,rgba(0,0,0,0.55)_100%)]" />
 
-        {/* soft blush gradient */}
-        <div className="absolute inset-0 bg-[linear-gradient(180deg,rgba(30,27,46,0.45)_0%,rgba(30,27,46,0.65)_100%)]" />
-
-        {/* content */}
         <div className="relative z-10 h-full max-w-6xl mx-auto px-6 flex flex-col items-center justify-center text-center text-white">
           <h1 className="text-4xl md:text-6xl font-extrabold tracking-tight">
-            Breathe. Unwind. Glow.
+            Farm-Fresh Potatoes & Oranges
           </h1>
           <p className="mt-4 max-w-2xl text-base md:text-lg text-gray-100">
-            Massages, facials, nails &amp; wellness rituals in a calm, luxurious space.
-            Same-day appointments on WhatsApp.
+            <span className="font-semibold">Seasonal Promo:</span> Potatoes in season — best prices this week.
+            Same-day delivery in Nairobi.
           </p>
 
           <div className="mt-8 flex flex-wrap items-center justify-center gap-3">
@@ -233,164 +188,171 @@ export default function Page() {
               target="_blank"
               className="h-12 rounded-full bg-[#25D366] text-white font-semibold px-6 grid place-items-center hover:brightness-95"
             >
-              Book a session
+              Order Potatoes Now
             </Link>
             <a
-              href="#services"
+              href="#pricing"
               className="h-12 rounded-full bg-white/10 border border-white/30 text-white font-semibold px-6 grid place-items-center hover:bg-white/20"
             >
-              Explore services
+              See Price List
             </a>
           </div>
         </div>
       </section>
 
-      {/* ===== SERVICES STRIP ===== */}
-      <section id="services" className="py-14 px-6 max-w-6xl mx-auto">
-        <div className="grid sm:grid-cols-3 gap-6">
-          {[
-            { Icon: LeafIcon, title: "Holistic Care", text: "Organic oils, clean formulas, mindful touch." },
-            { Icon: SparkleIcon, title: "Skin Glow", text: "Dermaplane, deep cleanse & rejuvenating facials." },
-            { Icon: HeartHandsIcon, title: "Personal Attention", text: "Tailored rituals to your mood & goals." },
-          ].map(({ Icon, title, text }) => (
-            <div key={title} className="rounded-3xl border border-gray-100 bg-white p-8 shadow-sm text-center">
-              <div className="mx-auto mb-4 grid place-items-center h-16 w-16 rounded-full bg-[#7A5C6A]/10">
-                <Icon className="h-7 w-7 text-[#7A5C6A]" aria-hidden />
-              </div>
-              <h3 className="font-semibold text-lg">{title}</h3>
-              <p className="text-gray-600 mt-1">{text}</p>
-            </div>
-          ))}
-        </div>
-      </section>
-
-      {/* ===== SIGNATURE TREATMENTS ===== */}
-      <section id="treatments" className="bg-[#F7F1F5] py-16">
-        <div className="max-w-6xl mx-auto px-6">
-          <h2 className="text-3xl md:text-4xl font-bold text-[#7A5C6A] text-center mb-10">
-            Signature Treatments
-          </h2>
-
-          <div className="grid md:grid-cols-3 gap-6">
-            {[
-              {
-                title: "Aromatherapy Massage",
-                desc: "60–90 min full-body with warm oils and calming blends.",
-                img: "/treatments/image1.jpg",
-              },
-              {
-                title: "Hydra Glow Facial",
-                desc: "Deep cleanse, exfoliation & hydrating masks for instant radiance.",
-                img: "/treatments/image2.jpg",
-              },
-              {
-                title: "Classic Mani-Pedi",
-                desc: "Cuticle care, shaping & long-wear polish in serene comfort.",
-                img: "/treatments/image3.jpg",
-              },
-            ].map((card) => (
-              <article key={card.title} className="overflow-hidden rounded-3xl bg-white border border-gray-100 shadow-sm">
-                <div className="relative h-44">
-                  <Image src={card.img} alt="" fill className="object-cover" />
-                </div>
-                <div className="p-6">
-                  <h3 className="font-semibold text-lg">{card.title}</h3>
-                  <p className="text-gray-600 mt-1">{card.desc}</p>
-                  <div className="mt-5 flex items-center justify-between">
-                    <Link
-                      href={waLink(MSG.bookTreatment(card.title))}
-                      target="_blank"
-                      className="text-[#7A5C6A] font-semibold hover:underline underline-offset-4"
-                    >
-                      Book now
-                    </Link>
-                    <Link
-                      href={waLink(MSG.askPrice(card.title))}
-                      target="_blank"
-                      className="rounded-xl border border-gray-200 px-4 py-2 text-sm hover:bg-gray-50"
-                    >
-                      Ask price
-                    </Link>
-                  </div>
-                </div>
-              </article>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ===== PACKAGES (pricing) ===== */}
-      <section id="packages" className="py-16 px-6 max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-[#7A5C6A] text-center mb-10">
-          Retreat Packages
+      {/* ===== PRODUCTS ===== */}
+      <section id="products" className="py-14 px-6 max-w-6xl mx-auto">
+        <h2 className="text-3xl md:text-4xl font-bold text-[#2E7D32] text-center mb-10">
+          Today’s Produce
         </h2>
 
-        <div className="grid md:grid-cols-4 gap-6 items-stretch">
+        <div className="grid md:grid-cols-2 gap-6">
+          {/* Potatoes — promoted */}
+          <article className="relative overflow-hidden rounded-3xl bg-white border border-gray-100 shadow-sm">
+            <div className="absolute top-4 left-4 rounded-full bg-[#F59E0B] text-white text-xs font-semibold px-3 py-1">
+              In Season
+            </div>
+            <div className="relative h-48">
+              <Image src="/products/potatoes.jpg" alt="Fresh potatoes" fill className="object-cover" />
+            </div>
+            <div className="p-6">
+              <div className="flex items-center gap-2">
+                <PotatoIcon className="h-6 w-6 text-[#2E7D32]" aria-hidden />
+                <h3 className="font-semibold text-lg">Potatoes</h3>
+              </div>
+              <p className="text-gray-600 mt-1">Clean, firm, ready to cook. Wholesale & retail available.</p>
+
+              <div className="mt-5 flex items-center justify-between">
+                <Link
+                  href={waLink(MSG.orderItem("Potatoes"))}
+                  target="_blank"
+                  className="rounded-xl bg-[#25D366] text-white px-4 py-2 font-semibold hover:brightness-95"
+                >
+                  Order on WhatsApp
+                </Link>
+                <Link
+                  href={waLink(MSG.askPrice("Potatoes"))}
+                  target="_blank"
+                  className="rounded-xl border border-gray-200 px-4 py-2 text-sm hover:bg-gray-50"
+                >
+                  Ask price per kg
+                </Link>
+              </div>
+            </div>
+          </article>
+
+          {/* Oranges */}
+          <article className="overflow-hidden rounded-3xl bg-white border border-gray-100 shadow-sm">
+            <div className="relative h-48">
+              <Image src="/products/oranges.jpg" alt="Juicy oranges" fill className="object-cover" />
+            </div>
+            <div className="p-6">
+              <div className="flex items-center gap-2">
+                <OrangeIcon className="h-6 w-6 text-[#F59E0B]" aria-hidden />
+                <h3 className="font-semibold text-lg">Oranges</h3>
+              </div>
+              <p className="text-gray-600 mt-1">Sweet and juicy. Perfect for juice or table fruit.</p>
+
+              <div className="mt-5 flex items-center justify-between">
+                <Link
+                  href={waLink(MSG.orderItem("Oranges"))}
+                  target="_blank"
+                  className="rounded-xl bg-[#25D366] text-white px-4 py-2 font-semibold hover:brightness-95"
+                >
+                  Order on WhatsApp
+                </Link>
+                <Link
+                  href={waLink(MSG.askPrice("Oranges"))}
+                  target="_blank"
+                  className="rounded-xl border border-gray-200 px-4 py-2 text-sm hover:bg-gray-50"
+                >
+                  Ask price per kg
+                </Link>
+              </div>
+            </div>
+          </article>
+        </div>
+      </section>
+
+      {/* ===== PRICING / WHOLESALE ===== */}
+      <section id="pricing" className="py-16 px-6 max-w-6xl mx-auto">
+        <h2 className="text-3xl md:text-4xl font-bold text-[#2E7D32] text-center mb-10">
+          Pricing & Wholesale
+        </h2>
+
+        <div className="grid md:grid-cols-3 gap-6">
           {[
             {
-              name: "Express Reset",
-              price: "KES 2,500",
-              note: "45 min",
-              items: ["Back & neck massage", "Quick glow facial", "Herbal tea"],
-              badge: "Start here",
-            },
-            {
-              name: "Weekend Glow",
-              price: "KES 4,500",
-              note: "90 min",
-              items: ["Aromatherapy massage", "Hydrating facial", "Hand treatment"],
-            },
-            {
-              name: "Couples Ritual",
-              price: "KES 7,900",
-              note: "2 x 75 min",
-              items: ["Side-by-side massage", "Warm oils", "Private lounge"],
+              name: "Retail (per kg)",
+              note: "Pickup or delivery",
+              items: ["Potatoes — ask daily price", "Oranges — ask daily price", "Min. order 2 kg"],
               badge: "Popular",
             },
             {
-              name: "Bridal Prep",
-              price: "KES 6,500",
-              note: "120 min",
-              items: ["Deep cleanse facial", "Mani-pedi", "Brow shaping"],
+              name: "Wholesale (25–100 kg)",
+              note: "Market rate · Best for eateries",
+              items: ["Tiered discounts", "Same-day or next-day delivery", "Pay on delivery (within Nairobi)"],
+            },
+            {
+              name: "Custom Orders",
+              note: "Events • Hotels • Offices",
+              items: ["Mixed crates", "Early-morning delivery", "Standing weekly orders"],
+              badge: "Talk to us",
             },
           ].map((p) => (
             <div key={p.name} className="relative h-full rounded-3xl border border-gray-200 bg-white p-6 shadow-sm">
               {p.badge && (
-                <div className="self-start text-xs font-semibold px-2 py-1 rounded-full bg-[#7A5C6A]/10 text-[#7A5C6A] mb-3 inline-block">
+                <div className="self-start text-xs font-semibold px-2 py-1 rounded-full bg-[#2E7D32]/10 text-[#2E7D32] mb-3 inline-block">
                   {p.badge}
                 </div>
               )}
               <div className="font-semibold">{p.name}</div>
-              <div className="text-3xl font-extrabold mt-2">{p.price}</div>
               <div className="text-sm text-gray-500">{p.note}</div>
               <ul className="mt-4 space-y-2 text-sm text-gray-700">
                 {p.items.map((i) => (
                   <li key={i} className="flex items-center gap-2">
-                    <span className="h-1.5 w-1.5 rounded-full bg-[#7A5C6A]" />
+                    <span className="h-1.5 w-1.5 rounded-full bg-[#2E7D32]" />
                     {i}
                   </li>
                 ))}
               </ul>
-              <div className="pb-16" />
-              <Link
-                href={waLink(MSG.bookPackage(p.name))}
-                target="_blank"
-                className="absolute left-6 right-6 bottom-6 rounded-xl bg-[#25D366] text-white font-semibold py-2.5 grid place-items-center hover:brightness-95"
-              >
-                Book on WhatsApp
-              </Link>
+              <div className="pt-5">
+                <Link
+                  href={waLink(MSG.contact)}
+                  target="_blank"
+                  className="rounded-xl bg-[#25D366] text-white font-semibold py-2.5 px-4 inline-grid place-items-center hover:brightness-95"
+                >
+                  Get today’s prices
+                </Link>
+              </div>
             </div>
           ))}
+        </div>
+      </section>
+
+      {/* ===== DELIVERY INFO ===== */}
+      <section id="delivery" className="bg-[#F4FBF4] py-14">
+        <div className="max-w-6xl mx-auto px-6 text-center">
+          <h2 className="text-3xl md:text-4xl font-bold text-[#2E7D32]">Delivery</h2>
+          <p className="mt-3 text-gray-700">
+            Same-day delivery in Nairobi (Mon–Sat). Morning deliveries for wholesale orders.
+            Payment: M-Pesa or cash on delivery.
+          </p>
         </div>
       </section>
 
       {/* ===== GALLERY ===== */}
       <section id="gallery" className="bg-white py-12 px-6 max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-[#7A5C6A] text-center mb-8">
-          Inside the Spa
+        <h2 className="text-3xl md:text-4xl font-bold text-[#2E7D32] text-center mb-8">
+          From Farm to Basket
         </h2>
         <div className="grid grid-cols-2 md:grid-cols-4 gap-3">
-          {galleryImages.map((img, i) => (
+          {[
+            { src: "/gallery/potatoes-1.jpg", alt: "Sorted potatoes" },
+            { src: "/gallery/potatoes-2.jpg", alt: "Potato sacks ready for delivery" },
+            { src: "/gallery/oranges-1.jpg", alt: "Oranges in crates" },
+            { src: "/gallery/oranges-2.jpg", alt: "Fresh oranges close-up" },
+          ].map((img, i) => (
             <div key={i} className="relative h-40 md:h-48 rounded-2xl overflow-hidden">
               <Image src={img.src} alt={img.alt} fill className="object-cover" />
             </div>
@@ -398,13 +360,13 @@ export default function Page() {
         </div>
       </section>
 
-      {/* ===== RESULTS STRIP ===== */}
-      <section ref={resultsRef} className="bg-[#7A5C6A] text-white py-10 mt-2" aria-label="Highlights">
+      {/* ===== HIGHLIGHTS ===== */}
+      <section ref={resultsRef} className="bg-[#2E7D32] text-white py-10 mt-2" aria-label="Highlights">
         <div className="max-w-6xl mx-auto px-6 grid sm:grid-cols-3 gap-6 text-center">
           {[
-            { k: "5-Star Reviews", v: "1,000+" },
-            { k: "Repeat Guests", v: "85%" },
-            { k: "Years of Care", v: "10+" },
+            { k: "Same-Day Delivery", v: "Nairobi" },
+            { k: "Farm Partners", v: "Trusted" },
+            { k: "Quality Checks", v: "Every Batch" },
           ].map((m, i) => (
             <div
               key={m.k}
@@ -422,40 +384,35 @@ export default function Page() {
 
       {/* ===== TESTIMONIALS ===== */}
       <section id="testimonials" className="py-16 px-6 max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-[#7A5C6A] text-center mb-12">
-          What Guests Say
+        <h2 className="text-3xl md:text-4xl font-bold text-[#2E7D32] text-center mb-12">
+          What Customers Say
         </h2>
         <div className="grid md:grid-cols-3 gap-8">
           {[
             {
               name: "Naomi K.",
               role: "Kilimani",
-              quote:
-                "Best massage I’ve had in Nairobi. The scent, the music—everything was perfect.",
+              quote: "Potatoes were fresh and clean. Delivered in under 2 hours.",
               avatar: "/avatars/sarah.jpg",
             },
             {
               name: "Lydia M.",
               role: "Westlands",
-              quote:
-                "My skin is glowing! The facial felt luxurious and results were instant.",
+              quote: "Sweet oranges — perfect for juice. Will order again!",
               avatar: "/avatars/brian.jpg",
             },
             {
               name: "Samantha W.",
               role: "Lavington",
-              quote:
-                "Calm, spotless and professional. I’m coming back with my sister.",
+              quote: "Great communication on WhatsApp and fair pricing.",
               avatar: "/avatars/aisha.jpg",
             },
           ].map((t) => (
             <div key={t.name} className="p-8 rounded-3xl border border-gray-100 shadow-sm bg-white">
               <div className="flex items-center gap-4">
-                <Avatar
-                  src={t.avatar}
-                  alt={`${t.name} photo`}
-                  fallback={t.name.split(" ").map((s) => s[0]).join("")}
-                />
+                <div className="h-14 w-14 rounded-full overflow-hidden bg-gray-100 border border-gray-200 grid place-items-center">
+                  <Image src={t.avatar} alt={`${t.name} photo`} width={56} height={56} className="h-full w-full object-cover" />
+                </div>
                 <div>
                   <div className="font-semibold">{t.name}</div>
                   <div className="text-sm text-gray-500">{t.role}</div>
@@ -469,26 +426,26 @@ export default function Page() {
 
       {/* ===== FAQ ===== */}
       <section id="faq" className="py-16 px-6 max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-[#7A5C6A] text-center mb-8">
+        <h2 className="text-3xl md:text-4xl font-bold text-[#2E7D32] text-center mb-8">
           Frequently asked questions
         </h2>
         <div className="grid md:grid-cols-2 gap-6">
           {[
             {
-              q: "Do you accept walk-ins?",
-              a: "We recommend booking via WhatsApp to secure a slot, but we accept walk-ins when available.",
+              q: "Do you deliver the same day?",
+              a: "Yes, within Nairobi for orders placed before 4pm.",
             },
             {
-              q: "Which products do you use?",
-              a: "Clean, skin-safe brands with gentle fragrances and salon-grade results.",
+              q: "How do I pay?",
+              a: "M-Pesa preferred. Cash on delivery available within Nairobi.",
             },
             {
-              q: "Is there parking?",
-              a: "Yes—guest parking is available on site. Ask us on WhatsApp for directions.",
+              q: "Minimum order?",
+              a: "Retail from 2 kg. Wholesale from 25 kg.",
             },
             {
-              q: "Couples & group bookings?",
-              a: "Absolutely. We can arrange back-to-back or parallel sessions for couples and small groups.",
+              q: "Can I mix items?",
+              a: "Yes — you can combine Potatoes and Oranges in one order.",
             },
           ].map((f) => (
             <details key={f.q} className="rounded-2xl border border-gray-200 bg-white p-5">
@@ -505,7 +462,7 @@ export default function Page() {
           {/* Map */}
           <div className="rounded-3xl overflow-hidden shadow">
             <iframe
-              title="Spa location"
+              title="FreshAgro location"
               src={MAP_EMBED_SRC}
               className="w-full h-[380px] border-0"
               loading="lazy"
@@ -515,7 +472,7 @@ export default function Page() {
 
           {/* Info */}
           <div className="rounded-3xl overflow-hidden shadow p-8 bg-white">
-            <h3 className="text-2xl font-bold text-[#7A5C6A]">Visit us or chat now</h3>
+            <h3 className="text-2xl font-bold text-[#2E7D32]">Order or chat now</h3>
             <p className="text-gray-600 mt-2">
               {ADDRESS} · {PHONE} · {EMAIL}
             </p>
@@ -563,5 +520,3 @@ export default function Page() {
     </main>
   );
 }
-
-

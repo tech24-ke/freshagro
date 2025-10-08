@@ -1,7 +1,8 @@
-<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="512" height="512"><svg xmlns="http://www.w3.org/2000/svg" width="512" height="512" viewBox="0 0 512 512">
-  <circle cx="256" cy="256" r="244" fill="#7A5C6A"></circle>
-  <!-- Big bold S for legibility at 16px -->
-  <text x="50%" y="58%" text-anchor="middle" font-family="Arial, Helvetica, 'Segoe UI', system-ui, sans-serif" font-weight="800" font-size="300" fill="#FFFFFF">S</text>
+<svg xmlns="http://www.w3.org/2000/svg" version="1.1" xmlns:xlink="http://www.w3.org/1999/xlink" width="128" height="128"><svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 128 128">
+  <rect width="128" height="128" rx="24" fill="#2E7D32"></rect>
+  <text x="50%" y="68%" text-anchor="middle" font-family="Poppins, Segoe UI, Arial, sans-serif" font-size="70" font-weight="700" fill="white">
+    FA
+  </text>
 </svg><style>@media (prefers-color-scheme: light) { :root { filter: none; } }
 @media (prefers-color-scheme: dark) { :root { filter: none; } }
 </style></svg>

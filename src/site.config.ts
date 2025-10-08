@@ -1,11 +1,11 @@
-﻿// /site.config.ts
+// /site.config.ts
 export const site = {
   brand: "FreshAgro",
   baseUrl: "https://freshagro.co.ke",
-  metaTitle: "FreshAgro Â· Wellness, Massage & Beauty Â· Nairobi",
+  metaTitle: "FreshAgro · Potatoes & Oranges · Nairobi",
   metaDescription:
-    "Luxury spa in Nairobi offering massages, facials, nails and wellness packages. Book on WhatsApp for same-day appointments.",
-  address: "Riverside Drive, Nairobi",
+    "Farm-fresh produce in Nairobi. Currently promoting seasonal Potatoes 🥔. Order Potatoes & Oranges on WhatsApp for same-day delivery.",
+  address: "Nairobi, Kenya",
   contact: {
     phone: "+254 748 699 460",
     email: "hello@tech24.co.ke",
@@ -14,5 +14,3 @@ export const site = {
 } as const;
 
 export type Site = typeof site;
-
-
