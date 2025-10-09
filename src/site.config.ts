@@ -8,7 +8,7 @@ export const site = {
   address: "Nairobi, Kenya",
   contact: {
     phone: "+254 722 881421",
-    email: "hello@tech24.co.ke",
+    email: "hello@freshagro.co.ke",
     whatsapp: "254748699460",
   },
 } as const;
