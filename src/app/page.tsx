@@ -1,4 +1,4 @@
-﻿﻿// /app/page.tsx
+﻿﻿﻿// /app/page.tsx
 "use client";
 
 import Image from "next/image";
@@ -56,7 +56,8 @@ function OrangeIcon(props: React.SVGProps<SVGSVGElement>) {
 export default function Page() {
   // HERO
   const slides = useMemo(
-    () => [{ src: "/templates/agro-hero.jpg", alt: "Fresh potatoes and oranges from the farm" },
+    () => [
+      { src: "/templates/agro-hero.jpg", alt: "Fresh potatoes and oranges from the farm" },
       { src: "/templates/hero2.jpg", alt: "Fresh potatoes" },
       { src: "/templates/hero3.jpg", alt: "Fresh potatoes" }
     ],
@@ -192,7 +193,7 @@ export default function Page() {
             </Link>
             <a
               href="#pricing"
-              className="h-12 rounded-full bg-white/10 border border-white/30 text-white font-semibold px-6 grid place-items-center hover:bg-white/20"
+              className="h-12 rounded-full bg:white/10 bg-white/10 border border-white/30 text-white font-semibold px-6 grid place-items-center hover:bg-white/20"
             >
               See Price List
             </a>
@@ -200,79 +201,175 @@ export default function Page() {
         </div>
       </section>
 
-      {/* ===== PRODUCTS ===== */}
-      <section id="products" className="py-14 px-6 max-w-6xl mx-auto">
-        <h2 className="text-3xl md:text-4xl font-bold text-[#2E7D32] text-center mb-10">
-          Today’s Produce
-        </h2>
-
-        <div className="grid md:grid-cols-2 gap-6">
-          {/* Potatoes — promoted */}
-          <article className="relative overflow-hidden rounded-3xl bg-white border border-gray-100 shadow-sm">
-            <div className="absolute top-4 left-4 rounded-full bg-[#F59E0B] text-white text-xs font-semibold px-3 py-1">
-              In Season
+      {/* ===== NEW: SEASONAL APPLE MANGOES BANNER ===== */}
+      <section className="py-8 px-6 max-w-6xl mx-auto">
+        <div className="rounded-3xl bg-[#FFF9F2] border border-amber-300/40 p-6 md:p-8 shadow-sm grid md:grid-cols-2 gap-6 items-center">
+          <div className="relative h-56 md:h-64">
+            <Image
+              src="/products/apple-mangoes.jpg"
+              alt="Ukambani Apple Mangoes"
+              fill
+              className="object-cover rounded-2xl"
+            />
+          </div>
+          <div>
+            <span className="inline-block rounded-full bg-amber-500 text-white text-xs font-semibold px-3 py-1 mb-2">
+              It’s Mango Season 🥭
+            </span>
+            <h2 className="text-2xl md:text-3xl font-bold text-emerald-900">
+              Apple Mangoes (Ukambani – 10 pcs)
+            </h2>
+            <p className="mt-2 text-emerald-800/80">
+              Sweet, juicy & sun-ripened — limited seasonal stock.
+            </p>
+            <div className="mt-4 flex items-center gap-3">
+              <span className="rounded-full bg-amber-100 text-amber-700 px-4 py-1 font-semibold">
+                KSh 500 per pack
+              </span>
+              <Link
+                href={waLink(MSG.orderItem("Apple Mangoes (10 pcs)"))}
+                target="_blank"
+                className="rounded-full bg-[#25D366] text-white px-5 py-2 font-semibold hover:brightness-95"
+              >
+                Order Mangoes
+              </Link>
             </div>
-            <div className="relative h-48">
-              <Image src="/products/potatoes.jpg" alt="Fresh potatoes" fill className="object-cover" />
-            </div>
-            <div className="p-6">
-              <div className="flex items-center gap-2">
-                <PotatoIcon className="h-6 w-6 text-[#2E7D32]" aria-hidden />
-                <h3 className="font-semibold text-lg">Potatoes</h3>
-              </div>
-              <p className="text-gray-600 mt-1">Clean, firm, ready to cook. Wholesale & retail available.</p>
-
-              <div className="mt-5 flex items-center justify-between">
-                <Link
-                  href={waLink(MSG.orderItem("Potatoes"))}
-                  target="_blank"
-                  className="rounded-xl bg-[#25D366] text-white px-4 py-2 font-semibold hover:brightness-95"
-                >
-                  Order on WhatsApp
-                </Link>
-                <Link
-                  href={waLink(MSG.askPrice("Potatoes"))}
-                  target="_blank"
-                  className="rounded-xl border border-gray-200 px-4 py-2 text-sm hover:bg-gray-50"
-                >
-                  Ask price per kg
-                </Link>
-              </div>
-            </div>
-          </article>
-
-          {/* Oranges */}
-          <article className="overflow-hidden rounded-3xl bg-white border border-gray-100 shadow-sm">
-            <div className="relative h-48">
-              <Image src="/products/oranges.jpg" alt="Juicy oranges" fill className="object-cover" />
-            </div>
-            <div className="p-6">
-              <div className="flex items-center gap-2">
-                <OrangeIcon className="h-6 w-6 text-[#F59E0B]" aria-hidden />
-                <h3 className="font-semibold text-lg">Oranges</h3>
-              </div>
-              <p className="text-gray-600 mt-1">Sweet and juicy. Perfect for juice or table fruit.</p>
-
-              <div className="mt-5 flex items-center justify-between">
-                <Link
-                  href={waLink(MSG.orderItem("Oranges"))}
-                  target="_blank"
-                  className="rounded-xl bg-[#25D366] text-white px-4 py-2 font-semibold hover:brightness-95"
-                >
-                  Order on WhatsApp
-                </Link>
-                <Link
-                  href={waLink(MSG.askPrice("Oranges"))}
-                  target="_blank"
-                  className="rounded-xl border border-gray-200 px-4 py-2 text-sm hover:bg-gray-50"
-                >
-                  Ask price per kg
-                </Link>
-              </div>
-            </div>
-          </article>
+          </div>
         </div>
       </section>
+
+{/* ===== PRODUCTS ===== */}
+<section id="products" className="py-14 px-6 max-w-6xl mx-auto">
+    <h2 className="text-3xl md:text-4xl font-bold text-[#2E7D32] text-center mb-10">
+      Today’s Produce
+    </h2>
+
+    {/** data */}
+    {(() => {
+      type Item = {
+        name: string;
+        img: string;
+        alt: string;
+        desc: string;
+        price: string;
+        icon: "potato" | "orange";
+        badge?: string;
+      };
+
+      const items: Item[] = [
+        {
+          name: "Freshly Cut French Fries",
+          img: "/products/french-fries-pack.jpg",
+          alt: "Freshly Cut French Fries (raw pack)",
+          desc: "Raw hand-cut fries — ready for deep fryer or air fryer.",
+          price: "KSh 160 per kg",
+          icon: "potato",
+        },
+        {
+          name: "Freshly Cut Potato Slices",
+          img: "/products/potato-slices-pack.jpg",
+          alt: "Freshly Cut Potato Slices (raw pack)",
+          desc: "Evenly cut slices — perfect for sautéed potatoes & bhajias.",
+          price: "KSh 160 per kg",
+          icon: "potato",
+        },
+        {
+          name: "Raw Cut Potato Wedges",
+          img: "/products/potato-wedges-pack.jpg",
+          alt: "Raw Cut Potato Wedges (pack)",
+          desc: "Thick-cut wedges — great for spicy masala fries.",
+          price: "KSh 160 per kg",
+          icon: "potato",
+        },
+        {
+          name: "Raw Peeled Potatoes",
+          img: "/products/peeled-potatoes-pack.jpg",
+          alt: "Raw Peeled Potatoes (pack)",
+          desc: "Ideal for mukimo & mashed potatoes — peeled & ready.",
+          price: "KSh 160 per kg",
+          icon: "potato",
+        },
+        {
+          name: "Cubed Potatoes",
+          img: "/products/cubed-potatoes-pack.jpg",
+          alt: "Cubed Potatoes (raw pack)",
+          desc: "Neatly diced potato cubes — stews, soups & breakfast hash.",
+          price: "KSh 160 per kg",
+          icon: "potato",
+        },
+        {
+          name: "Apple Mangoes (Ukambani – 10 pcs)",
+          img: "/products/apple-mangoes2.jpg",
+          alt: "Apple Mangoes (Ukambani)",
+          desc: "Sweet, juicy & sun-ripened. Seasonal special.",
+          price: "KSh 500 per pack",
+          icon: "orange",
+          badge: "In Season",
+        },
+        {
+          name: "Pixie Orange Seedlings",
+          img: "/products/pixie-seedlings.jpg",
+          alt: "Pixie Orange Seedlings in nursery bags",
+          desc: "Healthy nursery stock — ready to plant.",
+          price: "KSh 500 each",
+          icon: "orange",
+        },
+      ];
+
+      const Icon = ({ kind }: { kind: "potato" | "orange" }) =>
+        kind === "potato" ? (
+          <PotatoIcon className="h-6 w-6 text-[#2E7D32]" aria-hidden />
+        ) : (
+          <OrangeIcon className="h-6 w-6 text-[#F59E0B]" aria-hidden />
+        );
+
+      return (
+        <div className="grid md:grid-cols-2 gap-6">
+          {items.map((p) => (
+            <article
+              key={p.name}
+              className="relative overflow-hidden rounded-3xl bg-white border border-gray-100 shadow-sm"
+            >
+              {p.badge && (
+                <div className="absolute top-4 left-4 z-10 rounded-full bg-[#F59E0B] text-white text-xs font-semibold px-3 py-1">
+                  {p.badge}
+                </div>
+              )}
+
+              <div className="relative h-48">
+                <Image
+                  src={p.img}
+                  alt={p.alt}
+                  fill
+                  sizes="(max-width: 768px) 100vw, 50vw"
+                  className="object-contain object-center bg-[#fafafa]"
+                  priority={p.name.includes("French Fries")} /* optional */
+                />
+              </div>
+
+              <div className="p-6">
+                <div className="flex items-center gap-2">
+                  <Icon kind={p.icon} />
+                  <h3 className="font-semibold text-lg">{p.name}</h3>
+                </div>
+                <p className="text-gray-600 mt-1">{p.desc}</p>
+                <div className="mt-5 flex items-center justify-between">
+                  <span className="font-semibold text-[#2E7D32]">{p.price}</span>
+                  <Link
+                    href={waLink(MSG.orderItem(p.name))}
+                    target="_blank"
+                    className="rounded-xl bg-[#25D366] text-white px-4 py-2 font-semibold hover:brightness-95"
+                  >
+                    Order
+                  </Link>
+                </div>
+              </div>
+            </article>
+          ))}
+        </div>
+      );
+    })()}
+  </section>
 
       {/* ===== PRICING / WHOLESALE ===== */}
       <section id="pricing" className="py-16 px-6 max-w-6xl mx-auto">
@@ -515,7 +612,6 @@ export default function Page() {
           Tech24
         </a>.
       </footer>
-
 
       {/* Floating WhatsApp */}
       <Link
